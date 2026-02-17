@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحدي بلومز</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(to bottom right, #ffc1cc, #ffe6f0);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #d63384;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 2px solid #d63384;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background-color: #d63384;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff77aa;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="passwordPage">
+    <h1>مرحبا نتالي 🌸</h1>
+    <input type="text" id="passwordInput" placeholder="اكتبي كلمة السر">
+    <br>
+    <button onclick="checkPassword()">دخول</button>
+    <p id="wrongPassword" style="color:red; display:none;">حاولي مرة ثانية 😏</p>
+  </div>
+
+  <div class="container hidden" id="questionPage">
+    <h1>تحبيني؟ ❤️</h1>
+    <button onclick="showCorrect()">نعم أحبك</button>
+    <button onclick="showWrong()">لا أحبك</button>
+  </div>
+
+  <div class="container hidden" id="correctPage">
+    <h1>🎉 أحسنت!</h1>
+    <p>بيترا أنا أحبك وأعشقك وبدي ياك تضلي معاي للأبد قطوتي المطيعة مححح 🤭🤍</p>
+  </div>
+
+  <div class="container hidden" id="wrongPage">
+    <h1>😏 ههه</h1>
+    <p>تحبيني غصبا عنك</p>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value.trim();
+      if (input === "بلومز") {
+        document.getElementById('passwordPage').classList.add('hidden');
+        document.getElementById('questionPage').classList.remove('hidden');
+      } else {
+        document.getElementById('wrongPassword').style.display = 'block';
+      }
+    }
+
+    function showCorrect() {
+      document.getElementById('questionPage').classList.add('hidden');
+      document.getElementById('correctPage').classList.remove('hidden');
+    }
+
+    function showWrong() {
+      document.getElementById('questionPage').classList.add('hidden');
+      document.getElementById('wrongPage').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
